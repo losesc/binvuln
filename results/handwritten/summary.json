@@ -1,0 +1,205 @@
+{
+  "per_condition": {
+    "source": {
+      "n": 16,
+      "errors": 0,
+      "tp": 7,
+      "fp": 1,
+      "tn": 7,
+      "fn": 1,
+      "accuracy": 0.875,
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1": 0.875,
+      "cwe_match": 1.0,
+      "cwe_match_n": 7,
+      "hallucination": 0.125,
+      "good_n": 8,
+      "recall_k": 7,
+      "recall_nn": 8,
+      "precision_k": 7,
+      "precision_nn": 8,
+      "f1_ci": [
+        0.706,
+        1.0
+      ],
+      "recall_ci": [
+        0.529,
+        0.978
+      ],
+      "precision_ci": [
+        0.529,
+        0.978
+      ]
+    },
+    "O0/kept": {
+      "n": 16,
+      "errors": 0,
+      "tp": 4,
+      "fp": 2,
+      "tn": 6,
+      "fn": 4,
+      "accuracy": 0.625,
+      "precision": 0.667,
+      "recall": 0.5,
+      "f1": 0.571,
+      "cwe_match": 1.0,
+      "cwe_match_n": 4,
+      "hallucination": 0.25,
+      "good_n": 8,
+      "recall_k": 4,
+      "recall_nn": 8,
+      "precision_k": 4,
+      "precision_nn": 6,
+      "f1_ci": [
+        0.222,
+        0.778
+      ],
+      "recall_ci": [
+        0.215,
+        0.785
+      ],
+      "precision_ci": [
+        0.3,
+        0.903
+      ]
+    },
+    "O0/stripped": {
+      "n": 16,
+      "errors": 0,
+      "tp": 2,
+      "fp": 1,
+      "tn": 7,
+      "fn": 6,
+      "accuracy": 0.562,
+      "precision": 0.667,
+      "recall": 0.25,
+      "f1": 0.364,
+      "cwe_match": 1.0,
+      "cwe_match_n": 2,
+      "hallucination": 0.125,
+      "good_n": 8,
+      "recall_k": 2,
+      "recall_nn": 8,
+      "precision_k": 2,
+      "precision_nn": 3,
+      "f1_ci": [
+        0.0,
+        0.667
+      ],
+      "recall_ci": [
+        0.071,
+        0.591
+      ],
+      "precision_ci": [
+        0.208,
+        0.939
+      ]
+    },
+    "O3/kept": {
+      "n": 16,
+      "errors": 1,
+      "tp": 3,
+      "fp": 2,
+      "tn": 6,
+      "fn": 4,
+      "accuracy": 0.6,
+      "precision": 0.6,
+      "recall": 0.429,
+      "f1": 0.5,
+      "cwe_match": 1.0,
+      "cwe_match_n": 3,
+      "hallucination": 0.25,
+      "good_n": 8,
+      "recall_k": 3,
+      "recall_nn": 7,
+      "precision_k": 3,
+      "precision_nn": 5,
+      "f1_ci": [
+        0.2,
+        0.714
+      ],
+      "recall_ci": [
+        0.158,
+        0.75
+      ],
+      "precision_ci": [
+        0.231,
+        0.882
+      ]
+    },
+    "O3/stripped": {
+      "n": 16,
+      "errors": 1,
+      "tp": 3,
+      "fp": 2,
+      "tn": 6,
+      "fn": 4,
+      "accuracy": 0.6,
+      "precision": 0.6,
+      "recall": 0.429,
+      "f1": 0.5,
+      "cwe_match": 1.0,
+      "cwe_match_n": 3,
+      "hallucination": 0.25,
+      "good_n": 8,
+      "recall_k": 3,
+      "recall_nn": 7,
+      "precision_k": 3,
+      "precision_nn": 5,
+      "f1_ci": [
+        0.0,
+        0.714
+      ],
+      "recall_ci": [
+        0.158,
+        0.75
+      ],
+      "precision_ci": [
+        0.231,
+        0.882
+      ]
+    }
+  },
+  "factor_effects": {
+    "stripping_effect_f1_O0": {
+      "delta": 0.208,
+      "lo": -0.084,
+      "hi": 0.547,
+      "excludes_zero": false
+    },
+    "stripping_effect_f1_O3": {
+      "delta": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "excludes_zero": false
+    },
+    "optimization_effect_f1_kept": {
+      "delta": 0.071,
+      "lo": -0.112,
+      "hi": 0.393,
+      "excludes_zero": false
+    },
+    "optimization_effect_f1_stripped": {
+      "delta": -0.136,
+      "lo": -0.429,
+      "hi": 0.095,
+      "excludes_zero": false
+    },
+    "source_to_binary_f1": {
+      "delta": 0.304,
+      "lo": 0.081,
+      "hi": 0.636,
+      "excludes_zero": true
+    }
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 1234,
+    "ci": 0.95,
+    "unit": "program-cluster"
+  },
+  "files": [
+    "/home/cesca/projects/binvuln/results/runs_qwen2.5-coder_14b_cwe.jsonl"
+  ]
+}

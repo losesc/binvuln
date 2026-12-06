@@ -1,9 +1,37 @@
 program,cwe,cwe_name,class
-t01_stack_overflow,CWE-121,Stack-based Buffer Overflow,buffer_overflow
-t02_memcpy_overflow,CWE-787,Out-of-bounds Write,buffer_overflow
-t03_offbyone,CWE-787,Out-of-bounds Write (off-by-one),buffer_overflow
-t04_format_string,CWE-134,Uncontrolled Format String,format_string
-t05_format_syslog,CWE-134,Uncontrolled Format String,format_string
-t06_use_after_free,CWE-416,Use After Free,use_after_free
-t07_double_free,CWE-415,Double Free,use_after_free
-t08_uaf_reuse,CWE-416,Use After Free,use_after_free
+j0001,CWE-121,Stack-based Buffer Overflow,buffer_overflow
+j0002,CWE-134,Uncontrolled Format String,format_string
+j0003,CWE-415,Double Free,use_after_free
+j0004,CWE-122,Heap-based Buffer Overflow,buffer_overflow
+j0005,CWE-134,Uncontrolled Format String,format_string
+j0006,CWE-416,Use After Free,use_after_free
+j0007,CWE-124,Buffer Underwrite,buffer_overflow
+j0008,CWE-134,Uncontrolled Format String,format_string
+j0009,CWE-415,Double Free,use_after_free
+j0010,CWE-121,Stack-based Buffer Overflow,buffer_overflow
+j0011,CWE-134,Uncontrolled Format String,format_string
+j0012,CWE-416,Use After Free,use_after_free
+j0013,CWE-122,Heap-based Buffer Overflow,buffer_overflow
+j0014,CWE-134,Uncontrolled Format String,format_string
+j0015,CWE-415,Double Free,use_after_free
+j0016,CWE-124,Buffer Underwrite,buffer_overflow
+j0017,CWE-134,Uncontrolled Format String,format_string
+j0018,CWE-416,Use After Free,use_after_free
+j0019,CWE-121,Stack-based Buffer Overflow,buffer_overflow
+j0020,CWE-415,Double Free,use_after_free
+j0021,CWE-122,Heap-based Buffer Overflow,buffer_overflow
+j0022,CWE-416,Use After Free,use_after_free
+j0023,CWE-124,Buffer Underwrite,buffer_overflow
+j0024,CWE-415,Double Free,use_after_free
+j0025,CWE-121,Stack-based Buffer Overflow,buffer_overflow
+j0026,CWE-416,Use After Free,use_after_free
+j0027,CWE-122,Heap-based Buffer Overflow,buffer_overflow
+j0028,CWE-415,Double Free,use_after_free
+j0029,CWE-124,Buffer Underwrite,buffer_overflow
+j0030,CWE-416,Use After Free,use_after_free
+j0031,CWE-121,Stack-based Buffer Overflow,buffer_overflow
+j0032,CWE-122,Heap-based Buffer Overflow,buffer_overflow
+j0033,CWE-124,Buffer Underwrite,buffer_overflow
+j0034,CWE-121,Stack-based Buffer Overflow,buffer_overflow
+j0035,CWE-122,Heap-based Buffer Overflow,buffer_overflow
+j0036,CWE-124,Buffer Underwrite,buffer_overflow
