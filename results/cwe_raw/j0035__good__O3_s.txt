@@ -1,0 +1,71 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405028.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x0040114f_3 with direct call to fun_0x00405008.
+INFO: ReorderFnBlocksPass: Start block of function fun_0x00401220 was at idx 2.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405028 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405008 @ instr_0x0040114f_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x004010f0 @ instr_0x0040122d_2 with call to ext_fun_malloc.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x004010c0 @ instr_0x00401258_2 with call to ext_fun_strlen.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x004010d0 @ instr_0x00401269_2 with call to ext_fun_calloc.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x004010e0 @ instr_0x0040127f_2 with call to ext_fun_memcpy.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x004010b0 @ instr_0x00401287_2 with call to ext_fun_puts.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x004010d0.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405038.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405030.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405020.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405040.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x004010b0.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405028.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x004010c0.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405018.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x004010f0.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x004010e0.
+INFO: InliningPass: Block 'blk_0x004012a0_fun_0x00401220' inlined into function 'fun_0x00401220'.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x0040113d_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: ext_fun_memcpy(memcpy),ext_fun_strlen(strlen),
+[
+  {
+    "name": "CWE676",
+    "version": "0.1",
+    "addresses": [
+      "4199000"
+    ],
+    "tids": [
+      "instr_0x00401258_2"
+    ],
+    "symbols": [
+      "FUN_00401220"
+    ],
+    "other": [
+      [
+        "dangerous_function",
+        "strlen"
+      ]
+    ],
+    "description": "(Use of Potentially Dangerous Function) FUN_00401220 (4199000) -> strlen"
+  },
+  {
+    "name": "CWE676",
+    "version": "0.1",
+    "addresses": [
+      "4199039"
+    ],
+    "tids": [
+      "instr_0x0040127f_2"
+    ],
+    "symbols": [
+      "FUN_00401220"
+    ],
+    "other": [
+      [
+        "dangerous_function",
+        "memcpy"
+      ]
+    ],
+    "description": "(Use of Potentially Dangerous Function) FUN_00401220 (4199039) -> memcpy"
+  }
+]

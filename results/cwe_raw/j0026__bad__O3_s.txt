@@ -1,0 +1,40 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405018.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x004010ef_3 with direct call to fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405018 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405008 @ instr_0x004010ef_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401090 @ instr_0x004011ca_2 with call to ext_fun_malloc.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401080 @ instr_0x00401215_0 with call to ext_fun_printf.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405018.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401080.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405028.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405020.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401090.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+INFO: PatchCfPass: Return site of call at instr_0x0040121d_2 does not exist: call fun_0x004010a0 ret blk_0x00401222_fun_0x004011c0
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x004010dd_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: 
+[
+  {
+    "name": "CWE119",
+    "version": "0.3",
+    "addresses": [
+      "4198516"
+    ],
+    "tids": [
+      "instr_0x00401074_0"
+    ],
+    "symbols": [],
+    "other": [
+      [
+        "For the object ID fun_0x00401070 @ RCX:i64 access to the offset 0 (size 1) may overflow the upper object bound of 0.",
+        "The object bound is based on the possible source value {\n  \"Pointer\": {\n    \"instr_0x004011ca_2 @ RAX:i64\": \"0x320:i64\"\n  }\n} for the object ID.",
+        "Relevant callgraph TIDs: [fun_0x004011c0, instr_0x00401203_2]"
+      ]
+    ],
+    "description": "(Buffer Overflow) Call at 4198516 may access out-of-bounds memory."
+  }
+]

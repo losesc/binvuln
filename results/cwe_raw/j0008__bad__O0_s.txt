@@ -1,0 +1,99 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405028.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x004010cf_3 with direct call to fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405028 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405000 @ instr_0x004010cf_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401070 @ instr_0x004011b0_2 with call to ext_fun_puts.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401080 @ instr_0x0040123d_2 with call to ext_fun_strlen.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401080 @ instr_0x00401291_2 with call to ext_fun_strlen.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401090 @ instr_0x00401389_2 with call to ext_fun_snprintf.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401070.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401080.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401090.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405028.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405020.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405018.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: EntryPointsPass: Entry point fun_0x00404040 undefined or empty.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x004010bd_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: ext_fun_strlen(strlen),ext_fun_snprintf(snprintf),
+[
+  {
+    "name": "CWE134",
+    "version": "0.1",
+    "addresses": [
+      "4199305"
+    ],
+    "tids": [
+      "instr_0x00401389_2"
+    ],
+    "symbols": [
+      "snprintf"
+    ],
+    "other": [],
+    "description": "(Externally Controlled Format String) Potential externally controlled format string for call to snprintf at 4199305"
+  },
+  {
+    "name": "CWE676",
+    "version": "0.1",
+    "addresses": [
+      "4198973"
+    ],
+    "tids": [
+      "instr_0x0040123d_2"
+    ],
+    "symbols": [
+      "FUN_004011b8"
+    ],
+    "other": [
+      [
+        "dangerous_function",
+        "strlen"
+      ]
+    ],
+    "description": "(Use of Potentially Dangerous Function) FUN_004011b8 (4198973) -> strlen"
+  },
+  {
+    "name": "CWE676",
+    "version": "0.1",
+    "addresses": [
+      "4199057"
+    ],
+    "tids": [
+      "instr_0x00401291_2"
+    ],
+    "symbols": [
+      "FUN_004011b8"
+    ],
+    "other": [
+      [
+        "dangerous_function",
+        "strlen"
+      ]
+    ],
+    "description": "(Use of Potentially Dangerous Function) FUN_004011b8 (4199057) -> strlen"
+  },
+  {
+    "name": "CWE676",
+    "version": "0.1",
+    "addresses": [
+      "4199305"
+    ],
+    "tids": [
+      "instr_0x00401389_2"
+    ],
+    "symbols": [
+      "FUN_004011b8"
+    ],
+    "other": [
+      [
+        "dangerous_function",
+        "snprintf"
+      ]
+    ],
+    "description": "(Use of Potentially Dangerous Function) FUN_004011b8 (4199305) -> snprintf"
+  }
+]

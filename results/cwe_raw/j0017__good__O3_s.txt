@@ -1,0 +1,37 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405018.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x004010cf_3 with direct call to fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405018 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405000 @ instr_0x004010cf_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401070 @ instr_0x004011ec_2 with call to ext_fun_swprintf.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405020.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405018.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401070.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x004010bd_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: ext_fun_wcscpy(wcscpy),ext_fun_swprintf(swprintf),
+[
+  {
+    "name": "CWE676",
+    "version": "0.1",
+    "addresses": [
+      "4198892"
+    ],
+    "tids": [
+      "instr_0x004011ec_2"
+    ],
+    "symbols": [
+      "FUN_004011a0"
+    ],
+    "other": [
+      [
+        "dangerous_function",
+        "swprintf"
+      ]
+    ],
+    "description": "(Use of Potentially Dangerous Function) FUN_004011a0 (4198892) -> swprintf"
+  }
+]

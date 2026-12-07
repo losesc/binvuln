@@ -1,0 +1,33 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405010.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x004010af_3 with direct call to fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405010 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405000 @ instr_0x004010af_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401060 @ instr_0x00401193_2 with call to ext_fun_printf.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401070 @ instr_0x004011b4_2 with call to ext_fun_malloc.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405018.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401070.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401060.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405020.
+INFO: EntryPointsPass: Entry point fun_0x00402000 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404018 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404020 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404030 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404038 undefined or empty.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x0040109d_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: 
+[
+  {
+    "name": "CWE215",
+    "version": "0.2",
+    "addresses": [],
+    "tids": [],
+    "symbols": [],
+    "other": [],
+    "description": "(Information Exposure Through Debug Information) The binary contains debug symbols."
+  }
+]

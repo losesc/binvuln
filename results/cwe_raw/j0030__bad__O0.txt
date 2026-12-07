@@ -1,0 +1,59 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405018.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x004010ef_3 with direct call to fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405018 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405008 @ instr_0x004010ef_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x004010b0 @ instr_0x004011da_2 with call to ext_fun_wprintf.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x004010a0 @ instr_0x004011fb_2 with call to ext_fun_malloc.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401090 @ instr_0x00401226_2 with call to ext_fun_wmemset.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401080 @ instr_0x00401242_2 with call to ext_fun_free.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405018.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405020.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401080.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x004010b0.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x004010a0.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405028.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405030.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401090.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: EntryPointsPass: Entry point fun_0x00402000 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404028 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404030 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404040 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404048 undefined or empty.
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x004010dd_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: ext_fun_wmemset(wmemset),
+[
+  {
+    "name": "CWE215",
+    "version": "0.2",
+    "addresses": [],
+    "tids": [],
+    "symbols": [],
+    "other": [],
+    "description": "(Information Exposure Through Debug Information) The binary contains debug symbols."
+  },
+  {
+    "name": "CWE676",
+    "version": "0.1",
+    "addresses": [
+      "4198950"
+    ],
+    "tids": [
+      "instr_0x00401226_2"
+    ],
+    "symbols": [
+      "run_case"
+    ],
+    "other": [
+      [
+        "dangerous_function",
+        "wmemset"
+      ]
+    ],
+    "description": "(Use of Potentially Dangerous Function) run_case (4198950) -> wmemset"
+  }
+]

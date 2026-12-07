@@ -1,0 +1,48 @@
+{
+  "per_condition": {
+    "O0/kept": {
+      "n": 72,
+      "accuracy": 0.708,
+      "precision": 1.0,
+      "recall": 0.417,
+      "f1": 0.588,
+      "tp": 15,
+      "fp": 0,
+      "tn": 36,
+      "fn": 21
+    },
+    "O0/stripped": {
+      "n": 72,
+      "accuracy": 0.556,
+      "precision": 1.0,
+      "recall": 0.111,
+      "f1": 0.2,
+      "tp": 4,
+      "fp": 0,
+      "tn": 36,
+      "fn": 32
+    },
+    "O3/kept": {
+      "n": 72,
+      "accuracy": 0.625,
+      "precision": 0.765,
+      "recall": 0.361,
+      "f1": 0.491,
+      "tp": 13,
+      "fp": 4,
+      "tn": 32,
+      "fn": 23
+    },
+    "O3/stripped": {
+      "n": 72,
+      "accuracy": 0.528,
+      "precision": 0.6,
+      "recall": 0.167,
+      "f1": 0.261,
+      "tp": 6,
+      "fp": 4,
+      "tn": 32,
+      "fn": 30
+    }
+  }
+}

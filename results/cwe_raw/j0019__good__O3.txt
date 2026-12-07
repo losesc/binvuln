@@ -1,0 +1,28 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405010.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x0040108f_3 with direct call to fun_0x00405000.
+INFO: ReorderFnBlocksPass: Start block of function fun_0x00401160 was at idx 2.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405010 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405000 @ instr_0x0040108f_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+INFO: EntryPointsPass: Entry point fun_0x00402000 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404008 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404010 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404018 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404020 undefined or empty.
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x0040107d_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: 
+[
+  {
+    "name": "CWE215",
+    "version": "0.2",
+    "addresses": [],
+    "tids": [],
+    "symbols": [],
+    "other": [],
+    "description": "(Information Exposure Through Debug Information) The binary contains debug symbols."
+  }
+]

@@ -1,0 +1,54 @@
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x00401014_3 with direct call to fun_0x00405018.
+INFO: SingleTargetIndirectCallsPass: Replaced single-target indirect call at instr_0x004010cf_3 with direct call to fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405018 @ instr_0x00401014_3 with call to ext_fun___gmon_start__.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00405008 @ instr_0x004010cf_3 with call to ext_fun___libc_start_main.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401080 @ instr_0x004011bb_2 with call to ext_fun_printf.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401090 @ instr_0x004011dc_2 with call to ext_fun_malloc.
+INFO: ReplaceCallsToExtFnsPass: Replaced call fun_0x00401070 @ instr_0x00401246_2 with call to ext_fun_free.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401090.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405028.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401070.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405008.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405020.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405010.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405018.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00405000.
+INFO: ReplaceCallsToExtFnsPass: Removed stub fun_0x00401080.
+INFO: EntryPointsPass: Entry point fun_0x00402000 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404020 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404028 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404038 undefined or empty.
+INFO: EntryPointsPass: Entry point fun_0x00404040 undefined or empty.
+ERROR: CallingConvention: MSABI: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+ERROR: CallingConvention: syscall: callee_saved_register: Varnode 'Ram[0x00000000]:8' cannot be converted to an IR variable.
+INFO: instr_0x004010bd_2: Unexpected alignment
+INFO: CWE676: Program imports the following dangerous symbols: 
+[
+  {
+    "name": "CWE215",
+    "version": "0.2",
+    "addresses": [],
+    "tids": [],
+    "symbols": [],
+    "other": [],
+    "description": "(Information Exposure Through Debug Information) The binary contains debug symbols."
+  },
+  {
+    "name": "CWE416",
+    "version": "0.3",
+    "addresses": [
+      "4198994"
+    ],
+    "tids": [
+      "instr_0x00401252_2"
+    ],
+    "symbols": [],
+    "other": [
+      [
+        "Accessed ID instr_0x004011dc_2 @ RAX:i64 may have been freed before at instr_0x00401246_2.",
+        "Relevant callgraph TIDs: [fun_0x004011c3]"
+      ]
+    ],
+    "description": "(Use After Free) Call to printStructLine at 4198994 may access dangling pointers through its parameters"
+  }
+]
