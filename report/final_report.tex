@@ -30,7 +30,7 @@ inspect manually,'' and the relevant question is whether the automated verdict i
 reliable enough to safely skip manual inspection on some inputs.
 
 \textbf{Final thesis (bounded).} For a reverse engineer triaging compiled C
-programs, our evidence supports the conclusion that an LLM's vulnerability-detection
+programs, my evidence supports the conclusion that an LLM's vulnerability-detection
 performance drops sharply and significantly the moment source is replaced by a
 decompiled binary (F1 from 0.80 to 0.46 on the Juliet subset; 95\% CI of the drop
 is $[+0.19,+0.51]$, which excludes zero). It does not support any further ranking
@@ -48,14 +48,14 @@ configuration (Qwen-2.5-14B, CWE-specific prompt) reaches accuracy 0.65 and F1 0
 while the CodeQL static baseline reaches accuracy 0.72 at recall only 0.44. All of
 this is measured on source code. Static binary analyzers such as
 cwe\_checker~\cite{cwechecker} operate on the lifted binary and target the same CWE
-classes, but we are not aware of a controlled study that isolates how far LLM
+classes, but I am not aware of a controlled study that isolates how far LLM
 detection degrades from source to binary, or that separates the effect of symbol
 stripping from the effect of compiler optimization. That gap is what this project
-fills, and our source-level reproduction (recall 0.67) lands close to Khare et al.'s
+fills, and my source-level reproduction (recall 0.67) lands close to Khare et al.'s
 reported range, which supports the fidelity of the setup.
 
 \section{Data and methodology}
-\textbf{Targets.} We use two program sets. (1) Eight hand-written C programs, each in
+\textbf{Targets.} I use two program sets. (1) Eight hand-written C programs, each in
 a vulnerable and a fixed variant, covering buffer overflow (CWE-121/787), format
 string (CWE-134), and use-after-free / double-free (CWE-416/415); used for the
 initial study. (2) A 36-testcase subset of the NIST Juliet C/C++
@@ -108,7 +108,7 @@ split: prompts and the parser were fixed on two held-out programs and never chan
 based on the evaluation targets. Factor isolation compares conditions differing in
 exactly one variable.
 
-\textbf{Uncertainty.} Because per-condition samples are small, we report 95\%
+\textbf{Uncertainty.} Because per-condition samples are small, I report 95\%
 confidence intervals. F1 intervals use a percentile bootstrap ($10{,}000$ resamples)
 that resamples whole programs, so a program's bad and good variants move together and
 the paired structure across conditions is preserved; recall and precision use the
@@ -173,7 +173,7 @@ slightly higher recall at \texttt{-O3} is bought with more false alarms, leaving
 unchanged.
 
 \subsection{Non-LLM binary baseline (cwe\_checker)}
-To judge the LLM against a conventional tool on the same binaries, we ran
+To judge the LLM against a conventional tool on the same binaries, I ran
 cwe\_checker~\cite{cwechecker} (Fraunhofer FKIE), a static binary analyzer, over all
 four Juliet build conditions and counted a detection only when it reported a
 bug-relevant CWE (out-of-bounds, format string, use-after-free), not a hygiene
