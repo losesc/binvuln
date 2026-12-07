@@ -1,0 +1,307 @@
+\documentclass[10pt]{article}
+\usepackage{neuripslike}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em}
+
+\title{Limitations of Automated Binary Vulnerability Analysis\\in Optimized and Stripped Binaries}
+\author{Los Escalante \\ \texttt{losesc@vt.edu} \\ ECE 4424, Final Report}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Problem, intended use, and thesis}
+A reverse engineer triaging an unknown binary increasingly reaches for an LLM-based
+``is this function vulnerable?'' assistant. The question this project asks is narrow
+and practical: can the engineer trust that verdict on a real binary, one compiled
+with optimization and stripped of its symbols, when the published accuracy numbers
+for these tools were measured on source code?
+
+\textbf{Intended use and responsible user.} The decision-maker is a human analyst
+doing vulnerability triage, who uses the model's output to prioritize which
+functions to open in Ghidra or GDB. The model is an assistant that ranks and flags,
+not an oracle that closes a case. The practice it is compared against is ``always
+inspect manually,'' and the relevant question is whether the automated verdict is
+reliable enough to safely skip manual inspection on some inputs.
+
+\textbf{Final thesis (bounded).} For a reverse engineer triaging compiled C
+programs, our evidence supports the conclusion that an LLM's vulnerability-detection
+performance drops sharply and significantly the moment source is replaced by a
+decompiled binary (F1 from 0.80 to 0.46 on the Juliet subset; 95\% CI of the drop
+is $[+0.19,+0.51]$, which excludes zero). It does not support any further ranking
+within the binary setting: at $n=72$ per condition, the effects of symbol stripping
+and of compiler optimization on F1 are statistically indistinguishable from zero. A
+conventional binary baseline (cwe\_checker), included here, actually outperforms the
+LLM when symbols are present; a real-CVE corpus would still be needed before any
+``trust the automated verdict'' rule could be recommended.
+
+\section{Background and prior work}
+Khare et al.~\cite{khare2024} evaluate 16 LLMs on five vulnerability datasets,
+including the synthetic NIST Juliet C/C++ suite, and find that prompt design matters
+more than model size, with CWE-specific prompts best. On Juliet C/C++ their strongest
+configuration (Qwen-2.5-14B, CWE-specific prompt) reaches accuracy 0.65 and F1 0.72,
+while the CodeQL static baseline reaches accuracy 0.72 at recall only 0.44. All of
+this is measured on source code. Static binary analyzers such as
+cwe\_checker~\cite{cwechecker} operate on the lifted binary and target the same CWE
+classes, but we are not aware of a controlled study that isolates how far LLM
+detection degrades from source to binary, or that separates the effect of symbol
+stripping from the effect of compiler optimization. That gap is what this project
+fills, and our source-level reproduction (recall 0.67) lands close to Khare et al.'s
+reported range, which supports the fidelity of the setup.
+
+\section{Data and methodology}
+\textbf{Targets.} We use two program sets. (1) Eight hand-written C programs, each in
+a vulnerable and a fixed variant, covering buffer overflow (CWE-121/787), format
+string (CWE-134), and use-after-free / double-free (CWE-416/415); used for the
+initial study. (2) A 36-testcase subset of the NIST Juliet C/C++
+suite~\cite{juliet}: buffer\_overflow (18), format\_string (6), and use-after-free
+(12), pulled with a pinned checksum. Each testcase is split so its bad and good
+functions become separate single-function files, with Juliet identifiers renamed so
+the model cannot read the answer from a symbol such as \texttt{CWE121\_..\_bad}.
+With a bad and a good variant each, the Juliet set gives 72 cases per condition.
+Juliet 1.3 has no CWE-787 folder, so that class appears only in the hand-written set.
+Format\_string is capped at 6 testcases because that is all the eligible pool
+contains, which limits per-class resolution for that class.
+
+\textbf{Build matrix.} \texttt{compile.sh} produces a $2\times2$ matrix per variant:
+optimization (\texttt{-O0}/\texttt{-O3}) crossed with symbols (kept/stripped).
+Stripping is applied to a copy of the compiled binary (\texttt{strip --strip-all}),
+never by recompilation, so the stripped binary's machine code is byte-identical to
+its symbol-bearing twin and symbols are the only variable.
+\texttt{\_FORTIFY\_SOURCE} and the stack protector are disabled so that \texttt{-O3}
+does not swap \texttt{strcpy} for \texttt{\_\_strcpy\_chk} or insert canaries, which
+would change the bug rather than merely optimize around it.
+
+\textbf{Bug-survival check.} \texttt{verify\_builds.sh} confirms two things before
+scoring: (1) each stripped binary's \texttt{.text} is byte-identical to its kept
+twin, and (2) each vulnerable binary still contains its bug after compilation, memory
+bugs via AddressSanitizer and format strings via a crash under a format-specifier
+payload, at both optimization levels. Failing testcases are flagged, not silently
+dropped.
+
+\textbf{Decompilation and model.} \texttt{decompile.sh} exports Ghidra headless
+pseudo-C per binary (with an \texttt{objdump -d} \texttt{.text} fallback), plus a
+comment-stripped source corpus for the reproduction condition. The model is
+\texttt{qwen2.5-coder:14b} via Ollama at temperature~0, prompted with Khare et al.'s
+exact system and CWE-specific prompts. \texttt{run\_pipeline.py} logs one structured
+verdict per item; \texttt{score.py} parses it and computes the metrics and intervals
+below.
+
+\textbf{Assumptions.} The decompiled text the model sees is treated as a fair
+stand-in for what an analyst sees; temperature 0 makes a single run representative;
+and a correct verdict requires both the right vulnerable/not label and, for a flagged
+bug, the right CWE class.
+
+\section{Evaluation design}
+The task is binary detection (vulnerable vs.\ not), scored against each variant's
+known label. Measures: accuracy, precision, recall, F1; CWE-match (of correctly
+flagged bugs, the fraction given the right CWE); and hallucination (fraction of
+fixed programs flagged vulnerable). The five conditions are \texttt{source} and the
+four binary builds \texttt{O0/kept}, \texttt{O0/stripped}, \texttt{O3/kept},
+\texttt{O3/stripped}. Development versus evaluation separation is a prompt-development
+split: prompts and the parser were fixed on two held-out programs and never changed
+based on the evaluation targets. Factor isolation compares conditions differing in
+exactly one variable.
+
+\textbf{Uncertainty.} Because per-condition samples are small, we report 95\%
+confidence intervals. F1 intervals use a percentile bootstrap ($10{,}000$ resamples)
+that resamples whole programs, so a program's bad and good variants move together and
+the paired structure across conditions is preserved; recall and precision use the
+Wilson interval; factor-effect intervals use the same paired bootstrap on the
+difference in F1. This directly addresses the milestone feedback that the earlier
+results lacked any measure of variation.
+
+\section{Results}
+The Juliet subset (72 cases per condition) is the primary evaluation;
+Table~\ref{tab:juliet} reports it. The 8-program hand-written study
+(Table~\ref{tab:hw}) is retained as the reproduction baseline and is where the
+milestone's observations came from.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+Condition & F1 & F1 95\% CI & Recall & Recall 95\% CI & Halluc. \\
+\midrule
+source        & 0.800 & [0.69, 0.89] & 0.667 & [0.50, 0.80] & 0.000 \\
+O0 / kept     & 0.458 & [0.28, 0.62] & 0.306 & [0.18, 0.47] & 0.028 \\
+O0 / stripped & 0.458 & [0.28, 0.62] & 0.306 & [0.18, 0.47] & 0.028 \\
+O3 / kept     & 0.444 & [0.29, 0.57] & 0.333 & [0.20, 0.50] & 0.167 \\
+O3 / stripped & 0.491 & [0.35, 0.61] & 0.389 & [0.25, 0.55] & 0.194 \\
+\bottomrule
+\end{tabular}
+\caption{Primary results: Juliet C/C++ subset, 72 cases per condition. CWE-match was
+1.00 in every condition. Precision: 1.00 (source), 0.92 (both \texttt{-O0}), 0.67
+(both \texttt{-O3}).}
+\label{tab:juliet}
+\end{table}
+
+\textbf{Factor effects (paired bootstrap, 95\% CI).} Only the source-to-binary drop
+is separable from noise:
+\begin{itemize}
+\item source to \texttt{O0/kept} (compile): $+0.342$, CI $[+0.19, +0.51]$,
+\textbf{excludes zero}.
+\item stripping at \texttt{-O0}: $+0.000$, CI $[0.00, 0.00]$.
+\item stripping at \texttt{-O3}: $-0.047$, CI $[-0.12, 0.00]$.
+\item optimization, symbols kept: $+0.014$, CI $[-0.11, +0.11]$.
+\item optimization, stripped: $-0.033$, CI $[-0.16, +0.07]$.
+\end{itemize}
+Every within-binary interval includes zero: once the code is compiled, neither
+stripping nor optimization measurably changes F1.
+
+\begin{figure}[h]
+\centering
+\IfFileExists{f1_by_condition.png}{\includegraphics[width=0.70\linewidth]{f1_by_condition.png}}%
+{\fbox{\parbox[c][3.0cm][c]{0.70\linewidth}{\centering\small Figure: F1 by condition
+with 95\% bootstrap CIs (Juliet subset). Drop the regenerated
+\texttt{f1\_by\_condition.png} here at build time.}}}
+\caption{F1 by condition on the Juliet subset. The four binary bars overlap heavily;
+only the gap down from \texttt{source} clears the intervals.}
+\label{fig:f1}
+\end{figure}
+
+\textbf{A shift in failure mode, not magnitude, under \texttt{-O3}.} Although F1 is
+flat across binary conditions, the type of error changes: at \texttt{-O0} the model
+is conservative (precision 0.92, hallucination 0.03), while at \texttt{-O3} it flags
+fixed programs far more often (precision 0.67, hallucination 0.17 to 0.19). A
+slightly higher recall at \texttt{-O3} is bought with more false alarms, leaving F1
+unchanged.
+
+\subsection{Non-LLM binary baseline (cwe\_checker)}
+To judge the LLM against a conventional tool on the same binaries, we ran
+cwe\_checker~\cite{cwechecker} (Fraunhofer FKIE), a static binary analyzer, over all
+four Juliet build conditions and counted a detection only when it reported a
+bug-relevant CWE (out-of-bounds, format string, use-after-free), not a hygiene
+warning such as debug-symbol presence. cwe\_checker is binary-only, so it has no
+source condition. Table~\ref{tab:cwe} compares it with the LLM.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Condition & cwe\_checker F1 & cwe\_checker recall & cwe\_checker prec. & LLM F1 \\
+\midrule
+O0 / kept     & 0.588 & 0.417 & 1.000 & 0.458 \\
+O0 / stripped & 0.200 & 0.111 & 1.000 & 0.458 \\
+O3 / kept     & 0.491 & 0.361 & 0.765 & 0.444 \\
+O3 / stripped & 0.261 & 0.167 & 0.600 & 0.491 \\
+\bottomrule
+\end{tabular}
+\caption{cwe\_checker versus the LLM on the Juliet binaries (72 cases per condition).}
+\label{tab:cwe}
+\end{table}
+
+The two tools fail in opposite ways. With symbols present, cwe\_checker beats the LLM
+(F1 0.588 vs 0.458 at \texttt{-O0}, at precision 1.00) because it can key on named
+functions. But it depends on those symbols: stripping cuts its F1 from 0.588 to 0.200
+at \texttt{-O0} and from 0.491 to 0.261 at \texttt{-O3}. The LLM, flat near 0.46
+across all four conditions, is weaker when symbols exist but more robust to their
+removal, so it edges ahead only on the stripped builds (0.458 vs 0.200 at
+\texttt{-O0}). Neither tool approaches source-level performance on any binary
+condition, and both are poor once symbols are stripped. The headline is sobering for
+the LLM: it does not beat a free conventional analyzer when symbols are available,
+and it leads on stripped binaries only by being uniformly mediocre rather than good.
+
+\subsection{Hand-written reproduction set (8 programs, 16 cases per condition)}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Condition & F1 & F1 95\% CI & Recall \\
+\midrule
+source & 0.875 & [0.71, 1.00] & 0.875 \\
+O0 / kept & 0.571 & [0.22, 0.78] & 0.500 \\
+O0 / stripped & 0.364 & [0.00, 0.67] & 0.250 \\
+O3 / kept & 0.500 & [0.20, 0.71] & 0.429 \\
+O3 / stripped & 0.500 & [0.00, 0.71] & 0.429 \\
+\bottomrule
+\end{tabular}
+\caption{Hand-written set. The apparent ``stripping hurts more than optimization''
+ordering here (stripping effect $+0.21$) had a CI of $[-0.08,+0.55]$, so it did not
+survive the larger Juliet sample. Two \texttt{-O3} cases returned no parseable
+verdict and were excluded.}
+\label{tab:hw}
+\end{table}
+
+\textbf{Qualitative patterns.} On the hand-written set, detection was
+class-dependent: use-after-free and double-free survived compilation (the
+\texttt{malloc}/\texttt{free} call pattern stays visible as named PLT calls) while
+buffer overflows and format strings were missed on nearly all binary builds (the
+vulnerable operation compiles into generic instructions with no library-call
+signature). Two \texttt{-O3} cases also produced no parseable verdict, with the model
+narrating the disassembly instead, a task breakdown on exactly the hardest inputs.
+These remain observations; a per-class breakdown on the full Juliet subset is left as
+immediate future work.
+
+\section{Interpretation and final conclusion}
+The supported conclusion is narrower than the original motivation, and the larger
+sample sharpened it in two ways. First, the source-to-binary collapse is real and,
+with the Juliet data, its interval tightened to $[+0.19,+0.51]$: compiling C code
+materially degrades this model's ability to find a bug it could see in source, and
+the failure is a drop in recall (it goes blind to real bugs), not a rise in false
+alarms. CWE-match stays at 1.00 throughout, so the breakdown is detection, not
+labeling. Second, and this corrects the milestone, the apparent finding that
+``stripping hurts more than optimization'' did not survive more data: at $n=72$ every
+within-binary effect has an interval spanning zero, and the four binary conditions
+are statistically indistinguishable. The honest reading is that compilation itself is
+the cliff; what you do to the binary afterward (strip, optimize) does not measurably
+move aggregate F1, though \texttt{-O3} does shift the error mode toward more false
+alarms.
+
+What the evidence does not support: any claim about real-world CVEs (the corpus is
+small and synthetic), any within-binary ranking, and any rule for trusting the model
+on a specific binary without a calibrated baseline.
+
+\section{Limitations and when not to use}
+This result must not be used to justify skipping manual analysis on a real binary.
+The study uses synthetic, single-function programs; one model at temperature 0; one
+decompiler path; and small per-class samples, format-string especially, with only 6
+Juliet testcases. The two unparseable \texttt{-O3} responses in the hand-written set
+show the model can fail silently on the inputs an analyst most needs help with. On
+any binary, and above all at \texttt{-O3}, the automated verdict should be treated as
+low-information and the function sent to manual Ghidra/GDB analysis.
+
+\section{Responsibility, monitoring, and expertise needed}
+In a real deployment, a qualified reverse engineer, not the tool's author and not the
+model, would own the triage decision and remain responsible for functions the model
+clears. Outputs would need re-evaluation whenever the toolchain changes (new
+compiler, optimization level, or decompiler), since each is a distribution shift of
+the kind this study shows the model is sensitive to; a fixed held-out benchmark
+re-scored on each change is the minimum monitoring. Before any ``trust the verdict''
+rule could be used responsibly, two things are still required beyond the conventional
+baseline reported here: a larger, realistic corpus including real CVEs, and a defined
+decision rule with a measured false-clear rate, reviewed by someone with
+binary-analysis expertise.
+
+\section{Completion status and contributions}
+\textbf{Status.} Pipeline, reproduction baseline, build and bug-survival
+verification, the hand-written study, the 36-testcase Juliet evaluation (72 cases per
+condition), the cwe\_checker binary baseline, and the bootstrap/Wilson uncertainty
+analysis are complete. A per-class Juliet breakdown and a real-CVE corpus remain as
+future work. \textbf{Contributions.} Solo project. Los Escalante: all target curation, build
+and verification scripts, decompilation and prompt pipeline, scorer and uncertainty
+analysis, the reproduction of the Khare et al.\ baseline, and this report.
+\textbf{Artifacts.} Code and data: \url{https://github.com/losesc/binvuln}.
+
+\section*{Acknowledgements and use of generative AI}
+The author used Claude (Anthropic) as an assistant to help draft and debug some of
+the pipeline scripts and to check the report's LaTeX formatting and sweep for
+errors. All results and outputs were verified by the author, and all core ideas, the
+experimental design, the analysis choices, and the conclusions are the author's own.
+
+\begin{thebibliography}{9}
+\bibitem{khare2024} A.~Khare, S.~Dutta, Z.~Li, A.~Solko-Breslin, R.~Alur, M.~Naik.
+``Understanding the Effectiveness of Large Language Models in Detecting Security
+Vulnerabilities.'' arXiv:2311.16169, 2024 (ICST 2025).
+\bibitem{juliet} T.~Boland, P.~E.~Black. ``Juliet 1.1 C/C++ and Java Test Suite.''
+IEEE Computer, 2012. NIST SAMATE SARD.
+\bibitem{cwechecker} Fraunhofer FKIE. ``cwe\_checker.''
+\url{https://github.com/fkie-cad/cwe_checker}.
+\end{thebibliography}
+
+\end{document}
